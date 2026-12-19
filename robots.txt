@@ -1,0 +1,32 @@
+# Public website content is crawlable. These rules are not access control.
+User-agent: *
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Baiduspider
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: Amazonbot
+Disallow: /admin.html
+Disallow: /admin.js
+Disallow: /admin.css
+Disallow: /api/
+Disallow: /data/
+Disallow: /.git/
+Disallow: /.env
+Disallow: /tools/
+Disallow: /site-content.json
+Disallow: /GEO_CHANGELOG.md
+Disallow: /CRM_README.md
+Allow: /
+
+Sitemap: https://www.hzshkq.com/sitemap.xml

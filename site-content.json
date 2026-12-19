@@ -1,0 +1,38 @@
+{
+  "origin": "https://www.hzshkq.com",
+  "clinic": {
+    "name": "深惠口腔",
+    "telephone": "0752-3393888",
+    "telephoneLink": "tel:07523393888",
+    "address": "广东省惠州市惠阳区淡水街道开城大道南138-1号",
+    "mapUrl": "https://uri.amap.com/search?keyword=广东省惠州市惠阳区淡水街道开城大道南138-1号&callnative=1",
+    "logo": "assets/images/shenhui-logo.png",
+    "source": "本次改造前 index.html 的页脚地址、预约热线和医生团队；仅沿用已有内容，未作外部真实性认证。"
+  },
+  "services": [
+    {"slug":"implants","file":"implants.html","name":"数智种植","image":"assets/images/doctor-zhang-treatment.jpg","summary":"了解缺牙修复与种植咨询，具体方案由医生面诊评估。","paragraphs":["缺牙修复需要先了解口腔现状，再与医生讨论修复选择。是否适合种植及具体方案，需由医生结合检查结果判断。","初次咨询时，可以说明缺牙位置、时间和希望改善的问题；已有检查资料可在面诊时提供给医生。"],"todo":"种植项目范围、材料信息、收费明细与复诊安排：TODO（待机构核实补充）。"},
+    {"slug":"orthodontics","file":"orthodontics.html","name":"精准正畸","image":"assets/images/doctor-dai-digital.jpg","summary":"了解正畸评估、矫正方案和微笑预览，结果仅供沟通参考。"},
+    {"slug":"restorative","file":"restorative.html","name":"美学修复","image":"assets/images/equipment-digital.jpg","summary":"了解贴面、嵌体、全瓷冠等修复项目，选择需结合面诊检查。","paragraphs":["原官网列有贴面、嵌体、全瓷冠等修复项目。不同修复方式适用情况不同，需要与医生沟通牙齿现状和修复需求。","预约时可说明希望改善的牙齿位置及主要问题，具体治疗方式和费用在检查后确认。"],"todo":"修复材料、适用条件、收费明细与维护安排：TODO（待机构核实补充）。"},
+    {"slug":"general-dentistry","file":"general-dentistry.html","name":"综合治疗","image":"assets/images/equipment-cleaning.jpg","summary":"了解洁牙、补牙、牙周及根管相关咨询，治疗安排以检查结果为准。","paragraphs":["原官网列有洁牙、补牙、牙周和根管相关项目。不同口腔问题所需的检查和治疗不同，应由医生检查后说明。","咨询时可说明不适部位、持续时间，以及是否已接受过相关治疗，方便安排面诊沟通。"],"todo":"各项目具体范围、检查与收费明细、接诊安排：TODO（待机构核实补充）。"},
+    {"slug":"pediatric-dentistry","file":"pediatric-dentistry.html","name":"儿童齿科","image":"assets/images/children-area.jpg","summary":"了解涂氟、窝沟封闭与儿童早期干预咨询，具体安排由医生评估。","paragraphs":["原官网列有涂氟、窝沟封闭和儿童早期干预项目。是否适合某项服务，需结合孩子的牙齿发育和口腔检查情况判断。","家长可以在咨询时说明孩子年龄、换牙情况和主要关注的问题，具体检查与治疗安排请与接诊医生确认。"],"todo":"儿童接诊年龄范围、项目细则、收费明细与随访安排：TODO（待机构核实补充）。"}
+  ],
+  "doctors": [
+    {"id":"zhang-minling","name":"张敏玲","focus":"数智种植","role":"种植医生 · 技术院长","image":"assets/images/doctors-champagne/meituan-doctor-3.jpg"},
+    {"id":"li-dehu","name":"李德虎","focus":"牙周综合","role":"牙周专科 · 副院长","image":"assets/images/doctors-champagne/meituan-doctor-5.jpg"},
+    {"id":"cai-lingfeng","name":"蔡凌锋","focus":"综合诊疗","role":"医务科主任 · 主治医生","image":"assets/images/doctors-champagne/meituan-doctor-9.jpg"},
+    {"id":"dai-tonglan","name":"戴同兰","focus":"精准正畸","role":"正畸主任 · 院长助理","image":"assets/images/doctors-champagne/meituan-doctor-4.jpg"},
+    {"id":"chen-zhifa","name":"陈志发","focus":"口腔正畸","role":"正畸医生 · 青年医师","image":"assets/images/doctors-champagne/meituan-doctor-2.jpg"},
+    {"id":"jiang-jie","name":"蒋洁","focus":"综合口腔","role":"口腔医生 · 主治医生","image":"assets/images/doctors-champagne/meituan-doctor-1.jpg"},
+    {"id":"zhong-zhoucai","name":"钟宙财","focus":"种植修复","role":"口腔医生 · 执业医师","image":"assets/images/doctors-champagne/meituan-doctor-6.jpg"},
+    {"id":"gu-fengling","name":"古凤玲","focus":"综合口腔","role":"儿牙主任 · 执业医师","image":"assets/images/doctors-champagne/meituan-doctor-7.jpg"},
+    {"id":"chen-lei","name":"陈磊","focus":"牙周专科","role":"口腔医生","image":"assets/images/doctors-champagne/chen-lei-wechatimg2190.jpg"}
+  ],
+  "faqs": [
+    {"question":"如何咨询或预约到院？","answer":"可拨打官网预约热线 0752-3393888，或使用首页咨询入口、正畸页面预约表单。具体接诊时间请与工作人员确认。"},
+    {"question":"院区在哪里，如何导航？","answer":"原官网公布的地址为广东省惠州市惠阳区淡水街道开城大道南138-1号。可在院区地址页面打开地图导航，到院前建议电话确认。"},
+    {"question":"网站上的微笑预览能作为诊断或治疗效果承诺吗？","answer":"不能。微笑预览仅供沟通参考，不能替代医生面诊、口腔检查或影像检查；实际诊断与治疗方案以医生评估为准。"},
+    {"question":"诊疗项目的价格是多少？","answer":"当前未公布经核实的完整价目表。具体检查项目、治疗方案、材料和费用需在咨询或面诊时确认。收费明细：TODO（待机构核实补充）。"},
+    {"question":"如何确认医生的出诊时间？","answer":"医生团队页面整理了原官网公开的姓名和介绍。当前出诊时间和可预约情况请电话确认；执业资质、注册机构和排班：TODO（待机构核实补充）。"},
+    {"question":"正畸优惠券的使用条件是什么？","answer":"正畸页面保留了原有的1000元优惠券领取入口。活动有效期、适用项目、抵扣门槛和叠加规则：TODO（待机构核实补充）；具体使用条件请咨询工作人员。"}
+  ]
+}

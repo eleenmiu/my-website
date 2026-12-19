@@ -1307,6 +1307,268 @@ input {
   height: 19px;
 }
 
+.smile-status {
+  margin: 12px 2px 0;
+  padding: 11px 12px;
+  border-radius: 8px;
+  color: #17313a;
+  background: #f6edd9;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+.dental-report-hook {
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid rgba(2, 164, 184, 0.18);
+  border-radius: 8px;
+  background: #f8fcfb;
+}
+
+.dental-report-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.dental-report-head span,
+.dental-client-grid label span,
+.dental-report-concern span {
+  display: block;
+  color: #6b7d84;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.dental-report-head strong {
+  display: block;
+  margin-top: 3px;
+  color: #14262b;
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.dental-report-head em {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border-radius: 999px;
+  color: #fff;
+  background: #66777f;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.dental-report-head em.is-low {
+  background: #198754;
+}
+
+.dental-report-head em.is-medium {
+  background: #b36b00;
+}
+
+.dental-report-head em.is-high {
+  background: #bb3e03;
+}
+
+.dental-report-head em.is-urgent {
+  background: #8d1f1f;
+}
+
+.dental-client-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.dental-client-grid label,
+.dental-report-concern {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.dental-report-concern {
+  margin-top: 9px;
+}
+
+.dental-client-grid input,
+.dental-client-grid select,
+.dental-report-concern textarea {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #dce8ea;
+  border-radius: 6px;
+  color: #14262b;
+  background: #fff;
+  outline: none;
+}
+
+.dental-report-concern textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.dental-client-grid input:focus,
+.dental-client-grid select:focus,
+.dental-report-concern textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(2, 164, 184, 0.12);
+}
+
+.dental-finding-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 11px;
+}
+
+.dental-finding-grid label {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px;
+  border: 1px solid #dce8ea;
+  border-radius: 6px;
+  color: #23343a;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.dental-finding-grid input {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  accent-color: var(--teal);
+}
+
+.dental-report-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 11px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #edf6f6;
+}
+
+.dental-view-btn {
+  min-height: 34px;
+  border: 0;
+  border-radius: 6px;
+  color: #587078;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.dental-view-btn.is-active {
+  color: #fff;
+  background: #123139;
+}
+
+.dental-report-output {
+  display: grid;
+  gap: 9px;
+  margin-top: 11px;
+}
+
+.dental-report-summary {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.dental-score {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  border-radius: 8px;
+  color: #fff;
+  background: linear-gradient(135deg, #0f5c67, #17313a);
+}
+
+.dental-score strong {
+  display: block;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.dental-score span {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.dental-summary-copy,
+.dental-report-block {
+  padding: 11px;
+  border: 1px solid #dce8ea;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.dental-summary-copy strong,
+.dental-report-block strong {
+  display: block;
+  color: #14262b;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.dental-summary-copy p,
+.dental-report-block p,
+.dental-report-block li {
+  margin: 5px 0 0;
+  color: #50646b;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.dental-report-block ul {
+  margin: 6px 0 0;
+  padding-left: 17px;
+}
+
+.dental-report-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.dental-report-tags span {
+  padding: 4px 7px;
+  border-radius: 999px;
+  color: #0f5c67;
+  background: #e7f8f5;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.dental-report-block.is-cta {
+  border-color: rgba(226, 171, 92, 0.45);
+  background: #fff8e9;
+}
+
+.dental-report-disclaimer {
+  color: #8a5418;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.55;
+}
+
 .smile-privacy {
   margin: 10px 2px 0;
   color: #66777f;
@@ -1574,6 +1836,55 @@ input {
   color: rgba(255, 255, 255, 0.58);
 }
 
+.ortho-form button:disabled {
+  cursor: progress;
+  opacity: 0.74;
+}
+
+.coupon-result {
+  min-height: 0;
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  border-radius: 8px;
+  color: #fff;
+}
+
+.coupon-result:not(:empty) {
+  padding: 14px;
+  border: 1px solid rgba(247, 222, 172, 0.36);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.coupon-result strong,
+.coupon-result span,
+.coupon-result em,
+.coupon-result small {
+  display: block;
+}
+
+.coupon-result strong {
+  color: #f7e2ae;
+  font-size: 22px;
+}
+
+.coupon-result span {
+  color: rgba(255, 255, 255, 0.84);
+  line-height: 1.6;
+}
+
+.coupon-result em {
+  color: #fff;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.coupon-result small {
+  color: rgba(255, 255, 255, 0.62);
+  line-height: 1.5;
+}
+
 @media (min-width: 1180px) {
   .ortho-page .container {
     width: min(900px, calc(100vw - var(--smile-hook-left) - var(--smile-hook-width) - var(--smile-hook-gap) - 28px));
@@ -1616,6 +1927,7 @@ input {
   }
 
   .smile-empty span,
+  .smile-status,
   .smile-privacy {
     font-size: 13px;
   }
@@ -2057,7 +2369,17 @@ input {
     min-height: 300px;
   }
 
+  .smile-status {
+    font-size: 12px;
+  }
+
   .smile-upload-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .dental-client-grid,
+  .dental-finding-grid,
+  .dental-report-summary {
     grid-template-columns: 1fr;
   }
 

@@ -1,0 +1,35 @@
+# 深惠口腔
+
+> 深惠口腔官网。提供诊疗项目、医生团队、院区地址和预约咨询信息。
+
+## 官方入口
+
+- [首页](https://www.hzshkq.com/)
+- [诊疗项目](https://www.hzshkq.com/services.html)
+- [数智种植](https://www.hzshkq.com/implants.html)
+- [精准正畸](https://www.hzshkq.com/orthodontics.html)
+- [美学修复](https://www.hzshkq.com/restorative.html)
+- [综合治疗](https://www.hzshkq.com/general-dentistry.html)
+- [儿童齿科](https://www.hzshkq.com/pediatric-dentistry.html)
+- [医生团队](https://www.hzshkq.com/doctors.html)
+- [院区地址与联系方式](https://www.hzshkq.com/locations.html)
+- [常见问题](https://www.hzshkq.com/faq.html)
+
+## 联系信息
+
+- 预约热线：0752-3393888
+- 原官网公布地址：广东省惠州市惠阳区淡水街道开城大道南138-1号
+- 到院前请电话确认。
+
+## 信息边界
+
+- 医生姓名、介绍、地址和电话沿用原官网公开内容，尚需机构复核。
+- 标注 TODO 的字段尚未补充或核实，不应作为事实引用。
+- 具体诊断与治疗方案以医生面诊评估为准，微笑预览仅供沟通参考。
+- 不推断执业资质、疗效、收费、营业时间、活动规则或其他院区。
+- 机构登记全称、医生资质与排班、收费明细及优惠细则：TODO。
+- 私人预约资料、后台与 API 不属于公开引用内容。
+
+## 站点地图
+
+- [XML 站点地图](https://www.hzshkq.com/sitemap.xml)
