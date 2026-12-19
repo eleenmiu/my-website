@@ -10,6 +10,7 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / "site-content.json").read_text())
+ARTICLE_DATA = json.loads((ROOT / "wechat-articles.json").read_text()) if (ROOT / "wechat-articles.json").exists() else {"articles": []}
 ORIGIN = DATA["origin"]
 errors = []
 
@@ -74,7 +75,7 @@ class Page(HTMLParser):
 
 namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 sitemap_urls = [n.text for n in ET.parse(ROOT / "sitemap.xml").findall("s:url/s:loc", namespace)]
-expected_files = {"index.html", "services.html", "doctors.html", "locations.html", "faq.html", *[s["file"] for s in DATA["services"]]}
+expected_files = {"index.html", "services.html", "doctors.html", "locations.html", "faq.html", "wechat-articles.html", *[s["file"] for s in DATA["services"]], *[a["slug"] + ".html" for a in ARTICLE_DATA.get("articles", [])]}
 expected_urls = {ORIGIN + ("/" if f == "index.html" else "/" + f) for f in expected_files}
 check(set(sitemap_urls) == expected_urls and len(sitemap_urls) == len(expected_urls), "sitemap 覆盖与公开页面不一致")
 pages = {p.name: Page(p.read_text()) for p in ROOT.glob("*.html")}

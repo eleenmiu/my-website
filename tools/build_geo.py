@@ -13,6 +13,8 @@ CLINIC = DATA["clinic"]
 SERVICES = DATA["services"]
 DOCTORS = DATA["doctors"]
 FAQS = DATA["faqs"]
+ARTICLE_MANIFEST = ROOT / "wechat-articles.json"
+ARTICLES = json.loads(ARTICLE_MANIFEST.read_text()).get("articles", []) if ARTICLE_MANIFEST.exists() else []
 CLINIC_ID = ORIGIN + "/#clinic"
 
 
@@ -104,14 +106,14 @@ def footer():
     <div><strong>院区地址</strong><address><a href="{escape(CLINIC['mapUrl'], quote=True)}">{CLINIC['address']}</a></address><p>地址沿用原官网，到院前请电话确认。</p></div>
     <div><strong>预约热线</strong><p><a href="{CLINIC['telephoneLink']}">{CLINIC['telephone']}</a></p><a href="index.html#reserve">在线咨询</a></div>
   </div>
-  <nav class="container geo-links" aria-label="站点导航"><a href="services.html">诊疗项目</a><a href="doctors.html">医生团队</a><a href="locations.html">院区地址</a><a href="faq.html">常见问题</a></nav>
+  <nav class="container geo-links" aria-label="站点导航"><a href="services.html">诊疗项目</a><a href="doctors.html">医生团队</a><a href="locations.html">院区地址</a><a href="faq.html">常见问题</a><a href="wechat-articles.html">公众号文章</a></nav>
 </footer>'''
 
 
 def render(file, name, description, body, extra=(), page_type="WebPage", service=False):
     title = name + "｜深惠口腔官网"
     crumb, _ = breadcrumb(file, name, service)
-    nav = [("index.html", "首页"), ("services.html", "诊疗项目"), ("doctors.html", "医生团队"), ("locations.html", "院区地址"), ("faq.html", "常见问题")]
+    nav = [("index.html", "首页"), ("services.html", "诊疗项目"), ("doctors.html", "医生团队"), ("locations.html", "院区地址"), ("faq.html", "常见问题"), ("wechat-articles.html", "公众号文章")]
     nav_html = "".join(f'<a href="{path}"' + (' aria-current="page"' if path == file else '') + f'>{label}</a>' for path, label in nav)
     text = f'''<!DOCTYPE html>
 <html lang="zh-CN">
@@ -178,7 +180,7 @@ def build():
     update_metadata("orthodontics.html", "精准正畸与微笑预览｜深惠口腔官网", ortho["summary"], [service_schema(ortho)], service=True)
     update_metadata("admin.html", "客资管理后台｜深惠口腔", "深惠口腔内部客资管理登录入口。", noindex=True)
 
-    files = ["index.html", "services.html", *[s["file"] for s in SERVICES], "doctors.html", "locations.html", "faq.html"]
+    files = ["index.html", "services.html", *[s["file"] for s in SERVICES], "doctors.html", "locations.html", "faq.html", "wechat-articles.html", *[a["slug"] + ".html" for a in ARTICLES]]
     ET.register_namespace("", "http://www.sitemaps.org/schemas/sitemap/0.9")
     sitemap = ET.Element("{http://www.sitemaps.org/schemas/sitemap/0.9}urlset")
     for file in files:
@@ -191,7 +193,7 @@ def build():
     robots += ''.join(f'Disallow: {path}\n' for path in ['/admin.html', '/admin.js', '/admin.css', '/api/', '/data/', '/.git/', '/.env', '/tools/', '/site-content.json', '/GEO_CHANGELOG.md', '/CRM_README.md'])
     write("robots.txt", robots + 'Allow: /\n\nSitemap: ' + ORIGIN + '/sitemap.xml\n')
     llms = '# 深惠口腔\n\n> 深惠口腔官网。提供诊疗项目、医生团队、院区地址和预约咨询信息。\n\n## 官方入口\n\n'
-    labels = {"index.html": "首页", "services.html": "诊疗项目", "doctors.html": "医生团队", "locations.html": "院区地址与联系方式", "faq.html": "常见问题", **{s["file"]: s["name"] for s in SERVICES}}
+    labels = {"index.html": "首页", "services.html": "诊疗项目", "doctors.html": "医生团队", "locations.html": "院区地址与联系方式", "faq.html": "常见问题", "wechat-articles.html": "公众号文章", **{s["file"]: s["name"] for s in SERVICES}, **{a["slug"] + ".html": a["title"] for a in ARTICLES}}
     llms += ''.join(f'- [{labels[file]}]({url(file)})\n' for file in files)
     llms += f'\n## 联系信息\n\n- 预约热线：{CLINIC["telephone"]}\n- 原官网公布地址：{CLINIC["address"]}\n- 到院前请电话确认。\n\n## 信息边界\n\n- 医生姓名、介绍、地址和电话沿用原官网公开内容，尚需机构复核。\n- 标注 TODO 的字段尚未补充或核实，不应作为事实引用。\n- 具体诊断与治疗方案以医生面诊评估为准，微笑预览仅供沟通参考。\n- 不推断执业资质、疗效、收费、营业时间、活动规则或其他院区。\n- 机构登记全称、医生资质与排班、收费明细及优惠细则：TODO。\n- 私人预约资料、后台与 API 不属于公开引用内容。\n\n## 站点地图\n\n- [XML 站点地图]({ORIGIN}/sitemap.xml)\n'
     write("llms.txt", llms)
