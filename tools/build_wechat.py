@@ -60,9 +60,13 @@ def common_start(meta):
 
 def article_schema(article):
     canonical = page_url(article["slug"] + ".html")
+    article_data = {"@type": "Article", "@id": canonical + "#article", "headline": article["title"], "description": article["summary"]}
+    if article.get("dateKind") != "event" and article.get("date"):
+        article_data["datePublished"] = article["date"]
+    article_data.update({"inLanguage": "zh-CN", "author": {"@type": "Organization", "name": article["sourceAccount"]}, "publisher": {"@id": ORIGIN + "/#clinic"}, "image": page_url(article["cover"]), "mainEntityOfPage": canonical, "keywords": ", ".join(article["keywords"])})
     return {"@context": "https://schema.org", "@graph": [
         {"@type": "Dentist", "@id": ORIGIN + "/#clinic", "name": "深惠口腔", "url": ORIGIN + "/", "telephone": "0752-3393888", "address": {"@type": "PostalAddress", "streetAddress": "广东省惠州市惠阳区淡水街道开城大道南138-1号"}},
-        {"@type": "Article", "@id": canonical + "#article", "headline": article["title"], "description": article["summary"], "datePublished": article["date"], "inLanguage": "zh-CN", "author": {"@type": "Organization", "name": article["sourceAccount"]}, "publisher": {"@id": ORIGIN + "/#clinic"}, "image": page_url(article["cover"]), "mainEntityOfPage": canonical, "keywords": ", ".join(article["keywords"])},
+        article_data,
         {"@type": "WebPage", "@id": canonical + "#webpage", "url": canonical, "name": article["title"], "isPartOf": {"@id": ORIGIN + "/#website"}},
         {"@type": "WebSite", "@id": ORIGIN + "/#website", "url": ORIGIN + "/", "name": "深惠口腔", "inLanguage": "zh-CN"}
     ]}
@@ -71,14 +75,17 @@ def article_schema(article):
 def build_article(article):
     canonical = page_url(article["slug"] + ".html")
     description = article["summary"]
+    date_label = "大会日期" if article.get("dateKind") == "event" else "发布时间"
+    intro_date = f"{date_label}：{article['dateDisplay']}" if article.get("dateKind") == "event" else article["dateDisplay"]
+    source = (f'<a class="geo-text-link" href="{escape(article["sourceUrl"], quote=True)}" rel="noopener noreferrer">查看微信公众号原文 →</a>' if article.get("sourceUrl") else '<p class="geo-note">微信公众号原文链接：待核实</p>')
     body = (ROOT / article["contentFile"]).read_text()
     keyword_html = "".join(f'<a href="wechat-articles.html?keyword={escape(keyword, quote=True)}">{escape(keyword)}</a>' for keyword in article["keywords"])
     meta = metadata(article["title"], description, canonical, article["cover"], article_schema(article))
     content = common_start(meta) + f'''
   <nav class="container geo-breadcrumb" aria-label="面包屑"><ol><li><a href="index.html">首页</a></li><li><a href="wechat-articles.html">公众号文章</a></li><li aria-current="page">{escape(article["title"])}</li></ol></nav>
   <main id="main-content" class="wechat-article-page">
-    <section class="geo-intro"><div class="container"><p class="section-kicker">微信公众号 · {escape(article["category"])}</p><h1>{escape(article["title"])}</h1><p>{escape(article["dateDisplay"])} · 来源：{escape(article["sourceAccount"])}</p></div></section>
-    <section class="section"><div class="container wechat-article-layout"><article class="wechat-article-body">{body}</article><aside class="wechat-article-aside"><strong>文章信息</strong><p>发布时间：{escape(article["dateDisplay"])}</p><p>分类：{escape(article["category"])}</p><p>关键词</p><div class="wechat-keywords">{keyword_html}</div><p class="geo-note">原文版式和图片来自公众号公开文章。内容仅作官网归档，具体医疗信息请以机构审核及医生面诊为准。</p><a class="geo-text-link" href="{escape(article["sourceUrl"], quote=True)}" rel="noopener noreferrer">查看微信公众号原文 →</a></aside></div></section>
+    <section class="geo-intro"><div class="container"><p class="section-kicker">微信公众号 · {escape(article["category"])}</p><h1>{escape(article["title"])}</h1><p>{escape(intro_date)} · 来源：{escape(article["sourceAccount"])}</p></div></section>
+    <section class="section"><div class="container wechat-article-layout"><article class="wechat-article-body">{body}</article><aside class="wechat-article-aside"><strong>文章信息</strong><p>{escape(date_label)}：{escape(article["dateDisplay"])}</p><p>分类：{escape(article["category"])}</p><p>关键词</p><div class="wechat-keywords">{keyword_html}</div><p class="geo-note">原文版式和图片来自公众号公开文章。内容仅作官网归档，具体医疗信息请以机构审核及医生面诊为准。</p>{source}</aside></div></section>
   </main>
   {footer()}
 </body>
@@ -92,11 +99,12 @@ def build_archive():
     for article in ARTICLES:
         cards.append(f'''<article class="wechat-article-card" data-title="{escape(article["title"] + ' ' + article["summary"], quote=True)}" data-category="{escape(article["category"], quote=True)}" data-date="{article["date"]}" data-keywords="{escape(' '.join(article["keywords"]), quote=True)}"><a href="{article["slug"]}.html"><img src="{escape(article["cover"], quote=True)}" alt="{escape(article["title"], quote=True)}" loading="lazy"><div><p class="wechat-card-meta">{escape(article["dateDisplay"])} · {escape(article["category"])}</p><h2>{escape(article["title"])}</h2><p>{escape(article["summary"])}</p><div class="wechat-keywords">{''.join(f'<span>{escape(keyword)}</span>' for keyword in article["keywords"])}</div></div></a></article>''')
     item_list = [{"@type": "ListItem", "position": i, "url": page_url(a["slug"] + ".html"), "name": a["title"]} for i, a in enumerate(ARTICLES, 1)]
-    schema = {"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": page_url("wechat-articles.html") + "#webpage", "url": page_url("wechat-articles.html"), "name": "微信公众号文章｜深惠口腔官网", "description": "深惠口腔微信公众号文章归档，按发布时间、分类和关键词查找原文。", "mainEntity": {"@type": "ItemList", "itemListElement": item_list}}, {"@type": "Dentist", "@id": ORIGIN + "/#clinic", "name": "深惠口腔", "url": ORIGIN + "/", "telephone": "0752-3393888", "address": {"@type": "PostalAddress", "streetAddress": "广东省惠州市惠阳区淡水街道开城大道南138-1号"}}]}
-    meta = metadata("微信公众号文章｜深惠口腔官网", "深惠口腔微信公众号文章归档，按发布时间、分类和关键词查找原文。", page_url("wechat-articles.html"), ARTICLES[0]["cover"] if ARTICLES else "assets/images/shenhui-logo.png", schema)
+    archive_description = "深惠口腔微信公众号文章归档，按文章日期、分类和关键词查找原文。"
+    schema = {"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": page_url("wechat-articles.html") + "#webpage", "url": page_url("wechat-articles.html"), "name": "微信公众号文章｜深惠口腔官网", "description": archive_description, "mainEntity": {"@type": "ItemList", "itemListElement": item_list}}, {"@type": "Dentist", "@id": ORIGIN + "/#clinic", "name": "深惠口腔", "url": ORIGIN + "/", "telephone": "0752-3393888", "address": {"@type": "PostalAddress", "streetAddress": "广东省惠州市惠阳区淡水街道开城大道南138-1号"}}]}
+    meta = metadata("微信公众号文章｜深惠口腔官网", archive_description, page_url("wechat-articles.html"), ARTICLES[0]["cover"] if ARTICLES else "assets/images/shenhui-logo.png", schema)
     content = common_start(meta) + f'''
   <nav class="container geo-breadcrumb" aria-label="面包屑"><ol><li><a href="index.html">首页</a></li><li aria-current="page">公众号文章</li></ol></nav>
-  <main id="main-content"><section class="geo-intro"><div class="container"><p class="section-kicker">WECHAT ARTICLES</p><h1>微信公众号文章</h1><p>归档“惠州深惠口腔”微信公众号公开文章，按发布时间、栏目和关键词查找内容。</p></div></section>
+  <main id="main-content"><section class="geo-intro"><div class="container"><p class="section-kicker">WECHAT ARTICLES</p><h1>微信公众号文章</h1><p>归档“惠州深惠口腔”微信公众号公开文章，按文章日期、栏目和关键词查找内容。</p></div></section>
   <section class="section"><div class="container"><form class="wechat-search" role="search" aria-label="搜索公众号文章"><label for="wechatSearch">搜索标题、正文摘要或关键词</label><input id="wechatSearch" type="search" placeholder="例如：正畸、儿童、时代天使"><label for="wechatCategory">分类</label><select id="wechatCategory"><option value="">全部分类</option>{''.join(f'<option>{escape(category)}</option>' for category in sorted({a["category"] for a in ARTICLES}))}</select><label for="wechatYear">年份</label><select id="wechatYear"><option value="">全部年份</option>{''.join(f'<option>{year}</option>' for year in sorted({a["date"][:4] for a in ARTICLES}, reverse=True))}</select></form><p id="wechatResultCount" class="geo-note" aria-live="polite"></p><div id="wechatArticleList" class="wechat-article-list">{''.join(cards)}</div><p id="wechatNoResults" class="wechat-no-results" hidden>暂未找到匹配文章，请换一个关键词。</p></div></section></main>
   {footer()}<script src="wechat-articles.js?v=1"></script>
 </body></html>

@@ -7,6 +7,7 @@
     "start": "node crm-server.js",
     "build:geo": "python3 tools/build_geo.py && python3 tools/build_wechat.py",
     "build:wechat": "python3 tools/build_wechat.py",
+    "import:wechat": "python3 tools/import_wechat_export.py",
     "test:geo": "python3 tools/check_geo.py"
   }
 }

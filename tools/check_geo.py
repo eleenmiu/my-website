@@ -127,7 +127,9 @@ for agent in ["Googlebot", "Bingbot", "Baiduspider", "GPTBot", "OAI-SearchBot", 
         check(not robots.can_fetch(agent, ORIGIN + private), f"{agent} 未被限制抓取 {private}")
 llms = (ROOT / "llms.txt").read_text()
 check(all(u in llms for u in sitemap_urls), "llms.txt 缺少公开页面")
-for file in ["script.js", "admin.js", "crm-server.js", "styles.css", "geo.css"]:
+# The Node server uses a local HTTP base only to parse incoming requests and
+# print its development address. GEO checks here target browser-loaded assets.
+for file in ["script.js", "admin.js", "styles.css", "geo.css"]:
     check("http://" not in (ROOT / file).read_text(), f"{file}: 遗留写死的 HTTP URL")
 if errors:
     raise SystemExit("\n".join(errors))
