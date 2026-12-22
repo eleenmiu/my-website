@@ -291,6 +291,8 @@ def main():
             existing_urls.add(article["sourceUrl"])
     manifest.setdefault("articles", []).extend(imported)
     manifest["articles"].sort(key=lambda a: a.get("date", ""), reverse=True)
+    if imported:
+        manifest["homepageFeature"] = manifest["articles"][0]["slug"]
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     print(f"导入 {len(imported)} 篇，跳过 {skipped} 篇重复或无标题文章，归档共 {len(manifest['articles'])} 篇。")
     print("下一步运行 npm run build:geo，然后 npm run test:geo 检查页面与站点地图。")

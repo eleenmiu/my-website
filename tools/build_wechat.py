@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the public WeChat article archive and article pages from a local manifest."""
 import json
+import re
 from html import escape
 from pathlib import Path
 
@@ -9,6 +10,10 @@ ORIGIN = "https://www.hzshkq.com"
 MANIFEST = ROOT / "wechat-articles.json"
 DATA = json.loads(MANIFEST.read_text())
 ARTICLES = sorted(DATA.get("articles", []), key=lambda item: item["date"], reverse=True)
+FEATURED = next(
+    (article for article in ARTICLES if article["slug"] == DATA.get("homepageFeature")),
+    ARTICLES[0] if ARTICLES else None,
+)
 
 
 def page_url(file):
@@ -17,6 +22,38 @@ def page_url(file):
 
 def write(path, content):
     path.write_text(content)
+
+
+def set_attribute(tag, name, value):
+    escaped = escape(value, quote=True)
+    pattern = re.compile(rf'\b{name}=(?:"[^"]*"|\'[^\']*\')', re.I)
+    replacement = f'{name}="{escaped}"'
+    if pattern.search(tag):
+        return pattern.sub(replacement, tag, count=1)
+    return tag[:-1] + f' {replacement}>'
+
+
+def update_homepage_feature():
+    if not FEATURED:
+        return
+    path = ROOT / "index.html"
+    source = path.read_text()
+    card_pattern = re.compile(r'<a\b[^>]*\bclass="news-card"[^>]*>.*?</a>', re.I | re.S)
+    match = card_pattern.search(source)
+    if not match:
+        raise ValueError("Cannot find the homepage latest-news card")
+    card = match.group(0)
+    open_end = card.find(">") + 1
+    opening = set_attribute(card[:open_end], "href", FEATURED["slug"] + ".html")
+    body = card[open_end:-4]
+    image_pattern = re.compile(r'<img\b[^>]*>', re.I | re.S)
+    image_match = image_pattern.search(body)
+    if not image_match:
+        raise ValueError("Cannot find an image in the homepage latest-news card")
+    image = set_attribute(image_match.group(0), "src", FEATURED["cover"])
+    image = set_attribute(image, "alt", FEATURED["title"])
+    body = body[:image_match.start()] + image + body[image_match.end():]
+    path.write_text(source[:match.start()] + opening + body + "</a>" + source[match.end():])
 
 
 def metadata(title, description, canonical, image, schema):
@@ -116,6 +153,7 @@ def main():
     build_archive()
     for article in ARTICLES:
         build_article(article)
+    update_homepage_feature()
     print(f"已生成公众号文章归档和 {len(ARTICLES)} 篇文章页面。")
 
 

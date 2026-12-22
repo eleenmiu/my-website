@@ -118,6 +118,15 @@ for name, page in pages.items():
             check(unquote(parsed.fragment) in pages[target.name].ids, f"{name}: 锚点不存在 {link}")
 check(len(titles) == len(set(titles)), "公开页面 title 不唯一")
 check(len(descriptions) == len(set(descriptions)), "公开页面 description 不唯一")
+featured_slug = ARTICLE_DATA.get("homepageFeature")
+featured_article = next((a for a in ARTICLE_DATA.get("articles", []) if a.get("slug") == featured_slug), None)
+if featured_article:
+    home_html = (ROOT / "index.html").read_text()
+    first_news_card = re.search(r'<a\b[^>]*\bclass="news-card"[^>]*>.*?</a>', home_html, re.I | re.S)
+    check(first_news_card is not None, "首页缺少最新资讯卡片")
+    if first_news_card:
+        check(f'href="{featured_slug}.html"' in first_news_card.group(0), "首页最新资讯卡片未链接到精选文章")
+        check(f'src="{featured_article["cover"]}"' in first_news_card.group(0), "首页最新资讯封面与精选文章封面不一致")
 robots = RobotFileParser()
 robots.parse((ROOT / "robots.txt").read_text().splitlines())
 for agent in ["Googlebot", "Bingbot", "Baiduspider", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot", "SomeOtherBot"]:
